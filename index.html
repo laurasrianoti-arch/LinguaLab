@@ -1,0 +1,302 @@
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://laurasofia130613.app.n8n.cloud/webhook/98c8525e-e7c7-4506-a669-a9849b22574a/chat'
+	});
+</script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LinguaLab – Tu espacio digital para aprender idiomas</title>
+
+  <style>
+    /* ===== Paleta: negro (fondo), azul y morado (acentos) ===== */
+    :root{
+      --bg:#08070b;
+      --card:#0f1724;
+      --accent1:#5b8cff;
+      --accent2:#8a5bff;
+      --muted:#9aa4b2;
+      --radius:14px;
+      --ff: Arial, sans-serif;
+      --maxw:1100px;
+    }
+
+    body{
+      margin:0;
+      padding:32px 18px;
+      background:linear-gradient(180deg,var(--bg),#05050a);
+      color:#e6eef8;
+      font-family:var(--ff);
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      display:grid;
+      gap:28px;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:conic-gradient(from 140deg,var(--accent1),var(--accent2));
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:bold;
+      color:#05060a;
+    }
+
+    nav{ display:flex; gap:12px; }
+    .btn, .ghost{
+      padding:10px 16px;
+      border-radius:12px;
+      font-weight:bold;
+      cursor:pointer;
+      border:none;
+    }
+    .btn{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#05060a;
+    }
+    .ghost{
+      background:transparent;
+      color:var(--accent1);
+      border:1px solid rgba(91,140,255,0.12);
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 350px;
+      gap:20px;
+      background:rgba(255,255,255,0.02);
+      padding:32px;
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .hero-left h2{ margin:0; font-size:27px; }
+    .hero-left p{ color:var(--muted); margin-top:12px; }
+
+    .cta-row{ margin-top:18px; display:flex; gap:12px; }
+
+    /* Sections */
+    section{
+      background:rgba(255,255,255,0.02);
+      padding:24px;
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    section h3{ margin-top:0; }
+    .muted{ color:var(--muted); }
+
+    /* Activities */
+    .activities{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+    .act{
+      flex:1 1 260px;
+      background:rgba(255,255,255,0.03);
+      padding:16px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .act h4{ margin-bottom:8px; }
+
+    /* Registro */
+    #registro{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:20px;
+    }
+    iframe{
+      width:100%;
+      border:0;
+      height:720px;
+      border-radius:12px;
+    }
+
+    footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:20px;
+    }
+
+    @media(max-width:960px){
+      .hero{
+        grid-template-columns:1fr;
+      }
+      #registro{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo">LL</div>
+      <div>
+        <strong>LinguaLab · Global Europea</strong><br>
+        <span class="muted">Plataforma Multilingüe</span>
+      </div>
+    </div>
+    <nav>
+      <button class="ghost" id="learnBtn">¿Qué es?</button>
+      <button class="btn" id="ctaTop">Quiero participar</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <h2>LinguaLab – Tu espacio digital para aprender idiomas y conectar con el mundo</h2>
+      <p>
+        LinguaLab es una plataforma innovadora creada para la Universidad Global Europea
+        con el propósito de acompañar a los estudiantes internacionales en su proceso
+        de aprendizaje lingüístico mediante herramientas prácticas, actividades dinámicas
+        y acompañamiento personalizado.
+      </p>
+      <div class="cta-row">
+        <button class="btn" id="cta">Registrarme</button>
+        <button class="ghost">Explorar actividades</button>
+      </div>
+    </div>
+
+    <div class="hero-side muted">
+      <h4>Acceso rápido</h4>
+      <ul>
+        <li><a href="#registro" style="color:var(--accent1)">Únete a LinguaLab</a></li>
+        <li><a href="#" style="color:var(--accent2)">Participa en la convocatoria virtual</a></li>
+        <li><a href="#" style="color:var(--accent1)">Ver catálogo de actividades</a></li>
+        <li><a href="#" style="color:var(--accent2)">Agendar tutoría personalizada</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ¿Qué es? -->
+  <section id="que-es">
+    <h3>¿Qué es LinguaLab?</h3>
+    <p>
+      LinguaLab es un entorno digital diseñado para apoyar a estudiantes internacionales
+      en el fortalecimiento de sus habilidades lingüísticas. A través de actividades
+      guiadas, tutorías uno a uno y retos semanales, la plataforma ofrece una experiencia
+      accesible, dinámica y adaptada a cada estudiante.
+    </p>
+  </section>
+
+  <!-- Objetivos -->
+  <section id="objetivos">
+    <h3>Objetivos del programa</h3>
+    <ul class="muted">
+      <li>Facilitar el aprendizaje de idiomas mediante recursos interactivos y acompañamiento especializado.</li>
+      <li>Ofrecer un espacio accesible donde los estudiantes puedan practicar de manera constante.</li>
+      <li>Promover la confianza comunicativa en contextos académicos y cotidianos.</li>
+      <li>Fomentar la integración cultural y lingüística dentro de la comunidad universitaria.</li>
+    </ul>
+  </section>
+
+  <!-- Actividades -->
+  <section id="actividades">
+    <h3>Actividades que ofrece</h3>
+    <div class="activities">
+      <div class="act">
+        <h4>Actividades guiadas</h4>
+        <p class="muted">Ejercicios prácticos para mejorar comprensión, vocabulario y expresión.</p>
+      </div>
+
+      <div class="act">
+        <h4>Tutorías personalizadas</h4>
+        <p class="muted">Sesiones virtuales con tutores capacitados para reforzar el aprendizaje.</p>
+      </div>
+
+      <div class="act">
+        <h4>Retos semanales</h4>
+        <p class="muted">Dinámicas divertidas que motivan el progreso continuo.</p>
+      </div>
+
+      <div class="act">
+        <h4>Espacios de práctica</h4>
+        <p class="muted">Foros, actividades colaborativas y encuentros virtuales entre estudiantes.</p>
+      </div>
+
+      <div class="act">
+        <h4>Recursos descargables</h4>
+        <p class="muted">Guías, plantillas y material complementario para estudiar de forma independiente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section id="beneficios">
+    <h3>Beneficios para estudiantes internacionales</h3>
+    <ul class="muted">
+      <li>Acceso 24/7 a materiales y actividades de aprendizaje.</li>
+      <li>Acompañamiento adaptado al nivel y necesidades individuales.</li>
+      <li>Mejora progresiva en habilidades comunicativas.</li>
+      <li>Integración más fácil a la comunidad universitaria.</li>
+      <li>Mayor motivación gracias a retos semanales y seguimiento.</li>
+    </ul>
+  </section>
+
+  <!-- Registro -->
+  <section id="registro">
+    <div>
+      <h3>Registro</h3>
+      <p class="muted">Completa el formulario oficial para unirte a LinguaLab:</p>
+    </div>
+
+    <div>
+      <!-- Google Form proporcionado -->
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScofM7Ym0hXfnBs_V2aS3I6HruuIUXWBc1lP_7f8qPeSLRslw/viewform?embedded=true">
+        Cargando…
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    Universidad Global Europea · Prototipo académico para el curso de Automatización de Procesos · LinguaLab © <span id="year"></span>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Scroll suave al registro
+  const goReg = () => document.getElementById("registro").scrollIntoView({behavior:"smooth"});
+  document.getElementById("cta").onclick = goReg;
+  document.getElementById("ctaTop").onclick = goReg;
+
+  document.getElementById("learnBtn").onclick = () =>
+    document.getElementById("que-es").scrollIntoView({behavior:"smooth"});
+</script>
+
+</body>
+</html>
